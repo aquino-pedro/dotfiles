@@ -1,13 +1,24 @@
 {
     "layer": "top",
-    "modules-left": ["hyprland/workspaces", "group/media"],
+    "modules-left": ["hyprland/workspaces", "group/visual", "custom/claude", "group/media"],
     "modules-center": [
       //"clock" 
       "custom/ycal"
        ],
-    "modules-right": ["hyprland/submap", "group/volume", "custom/tema", "custom/sunset", "battery", "bluetooth", "network", "custom/cpu", "memory"],
+    "modules-right": ["hyprland/submap", "group/volume", "custom/energia", "battery", "group/conexao", "custom/cpu", "memory"],
     "hyprland/window": {
         "max-length": 50
+    },
+    // gavetas: só o primeiro botão fica visível, os outros aparecem ao passar o mouse
+    "group/visual": {
+        "orientation": "inherit",
+        "drawer": { "transition-duration": 300 },
+        "modules": ["custom/tema", "custom/sunset"]
+    },
+    "group/conexao": {
+        "orientation": "inherit",
+        "drawer": { "transition-duration": 300, "transition-left-to-right": false },
+        "modules": ["network", "custom/vpn", "bluetooth"]
     },
     "battery": {
         "interval": 60,
@@ -33,10 +44,26 @@
         "format": " {}",
         "on-click": "exec kitty --title=btop -e btop"
     },
+    "custom/vpn": {
+        "exec": "~/.local/bin/vpn status",
+        "return-type": "json",
+        "interval": 15,
+        "signal": 9,
+        "on-click": "~/.local/bin/vpn"
+    },
     "custom/tema": {
         "format": "󰏘",
         "tooltip-format": "Trocar tema",
         "on-click": "~/.local/bin/trocar-tema"
+    },
+    // Claude Panel: o painel avisa pelo sinal 12; o interval só cobre um sinal perdido
+    "custom/claude": {
+        "exec": "~/.local/share/claude-panel/scripts/waybar.sh",
+        "return-type": "json",
+        "interval": 30,
+        "signal": 12,
+        "format": " ",
+        "on-click": "~/.local/share/claude-panel/bin/claude-panel toggle"
     },
     "custom/sunset": {
         "exec": "~/.config/waybar/scripts/hyprsunset.sh",
@@ -44,6 +71,13 @@
         "interval": 30,
         "signal": 8,
         "on-click": "~/.config/waybar/scripts/hyprsunset.sh toggle"
+    },
+    "custom/energia": {
+        "exec": "~/.config/waybar/scripts/energia.sh",
+        "return-type": "json",
+        "interval": 30,
+        "signal": 11,
+        "on-click": "~/.config/waybar/scripts/energia.sh toggle"
     },
     "custom/webcam": {
         "exec": "~/.config/waybar/scripts/webcam-exposure.sh",

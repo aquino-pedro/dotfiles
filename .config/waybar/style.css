@@ -31,7 +31,10 @@ window#waybar {
 #network,
 #custom-cpu,
 #custom-tema,
+#custom-claude,
 #custom-sunset,
+#custom-energia,
+#custom-vpn,
 #memory,
 #volume {
   border-radius: 8px;
@@ -40,8 +43,75 @@ window#waybar {
   margin: 5px 10px 5px 0px;
 }
 
+/* afasta o primeiro botão do último workspace, que não tem margem à direita */
+#custom-tema {
+  margin-left: 10px;
+}
+
+/* Claude Panel: o Clawd (bonequinho do Claude Code) em SVG, um desenho por estado
+   (cores do matugen em ~/.cache/claude-panel/waybar; o verde de concluído fica em assets/waybar). O texto do módulo é só um espaço; o desenho é o ícone.
+   Nos estados, só background-color: o atalho "background:" apagaria o desenho. */
+#custom-claude {
+  padding: 2px 8px;
+  min-width: 18px;
+  background-image: url("/home/pedro/.cache/claude-panel/waybar/clawd.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px 11px;
+}
+
+#custom-claude.off {
+  background-image: url("/home/pedro/.cache/claude-panel/waybar/clawd-off.svg");
+}
+
+/* painel aberto: sublinhado na cor de destaque */
+#custom-claude.open {
+  box-shadow: inset 0 -2px @highlight;
+}
+
+/* Claude trabalhando: o Clawd anda (troca de pernas) sobre um fundo de destaque pulsando */
+#custom-claude.working {
+  background-color: alpha(@highlight, 0.25);
+  box-shadow: inset 0 -2px @highlight;
+  animation: claude-anda 0.9s steps(1) infinite, claude-pulsa 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes claude-anda {
+  0%   { background-image: url("/home/pedro/.cache/claude-panel/waybar/clawd.svg"); }
+  50%  { background-image: url("/home/pedro/.cache/claude-panel/waybar/clawd-step.svg"); }
+}
+
+@keyframes claude-pulsa {
+  to { background-color: alpha(@highlight, 0.08); }
+}
+
+/* Claude terminou: verde fixo (não vem do matugen para continuar verde em qualquer tema) até o painel ser aberto */
+#custom-claude.done {
+  background-image: url("/home/pedro/.local/share/claude-panel/assets/waybar/clawd-done.svg");
+  box-shadow: inset 0 -2px #a6e3a1;
+}
+
+/* Claude esperando uma resposta: Clawd claro sobre vermelho, piscando até alguém olhar */
+#custom-claude.attention {
+  background-image: url("/home/pedro/.cache/claude-panel/waybar/clawd-alert.svg");
+  background-color: @urgent;
+  animation: claude-pisca 1s ease-in-out infinite alternate;
+}
+
+@keyframes claude-pisca {
+  to { background-color: alpha(@urgent, 0.35); }
+}
+
 #custom-sunset.off {
   color: @dark-5;
+}
+
+#custom-energia.performance {
+  color: @urgent;
+}
+
+#custom-energia.power-saver {
+  color: @accent2;
 }
 
 #custom-webcam.manual {
